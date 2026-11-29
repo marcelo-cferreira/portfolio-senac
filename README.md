@@ -18,7 +18,7 @@ Exercícios e projetos que fiz no Senac São Paulo, organizados por assunto.
 
 ## Outras atividades
 
-- [BugsLife](https://github.com/Chefinhoboladao/BugsLife): correção de bugs em 16 miniaplicações JavaScript. A base é de [Haroldo Curti](https://github.com/haroldocurti/BugsLife), por isso fica no repositório próprio, com os créditos.
+- [BugsLife](https://github.com/marcelo-cferreira/BugsLife): correção de bugs em 16 miniaplicações JavaScript. A base é de [Haroldo Curti](https://github.com/haroldocurti/BugsLife), por isso fica no repositório próprio, com os créditos.
 
 ## Como ver
 
