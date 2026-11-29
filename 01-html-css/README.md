@@ -17,6 +17,7 @@ Primeiras páginas: estrutura, seletores, box model e cartões.
 | [Cartão de produto](cartao-de-produto/index.html) | Vitrine com preço antigo e atual. |
 | [Box model](box-model/index.html) | Padding, borda e margem em caixas aninhadas. |
 | [Notícia](noticia/index.html) | Tags semânticas `article` e `footer`. |
+| [Site do pudim](site-do-pudim/index.html) | Primeira página, usada para praticar Git e pull request. |
 
 ## Correções aplicadas
 
@@ -31,3 +32,4 @@ Primeiras páginas: estrutura, seletores, box model e cartões.
 - **Cartão de produto:** Imagem ausente trocada por desenho próprio; Estilo do desconto e dos preços completado.
 - **Box model:** Caixas que se sobrepunham; Borda sem estilo (não aparecia).
 - **Notícia:** Nome de outra pessoa removido do rodapé.
+- **Site do pudim:** Foto externa trocada por desenho próprio; Parágrafos de teste removidos.

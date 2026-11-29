@@ -3,14 +3,16 @@ const respNome = document.querySelector("span");
 const respLista = document.querySelector("pre");
 
 const urgencia = [];
-const pacientes =[];
+const pacientes = [];
 
 frm.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const nome = frm.inPaciente.value.trim();
-    if (nome == "") {
+
+    if (nome === "") {
         alert("Informe o nome do paciente");
+        frm.inPaciente.focus();
         return;
     }
 
@@ -26,7 +28,7 @@ frm.addEventListener("submit", (e) => {
 
 frm.btUrgencia.addEventListener("click", () => {
 
-    if(frm.inPaciente.value.trim() == "") {
+    if(frm.inPaciente.value.trim() === "") {
         alert("Informe o nome do paciente");
         frm.inPaciente.focus()
         return;
