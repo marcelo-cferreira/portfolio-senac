@@ -8,8 +8,3 @@ Saídas, variáveis, tipos e template strings.
 | [Saudação](saudacao.html) | Concatenação e template string. |
 | [Conversão de tipos](conversao.html) | Texto em número. |
 | [Tipos de dados](tipos.html) | typeof e Number.isInteger. |
-
-## Correções aplicadas
-
-- **Saudação:** Template string escrita com aspas simples.
-- **Conversão de tipos:** Valores não apareciam no console (aspas erradas) e rótulos trocados.

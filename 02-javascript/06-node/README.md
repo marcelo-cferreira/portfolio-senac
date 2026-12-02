@@ -19,12 +19,3 @@ node soma.js
 | [Quadriênios](quadrienios.js) | 1% de acréscimo a cada 4 anos. |
 | [Revenda](revenda.js) | Entrada e 12 parcelas. |
 | [Veterinária](veterinaria.js) | Quantos dias dura um pacote de ração. |
-
-## Correções aplicadas
-
-- **Anos de Copa:** Parênteses fora do lugar na mensagem.
-- **Etiquetas:** Imprimia o dobro de etiquetas pedidas.
-- **Média do aluno:** Mensagens revisadas e rascunhos comentados removidos.
-- **Parcelas:** Ponto e vírgula depois do `for` causava erro; Última parcela não incluía o resto.
-- **Quadriênios:** Contava quadriênios incompletos.
-- **Veterinária:** Faltava converter quilos em gramas.

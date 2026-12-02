@@ -21,22 +21,3 @@ Programas com `addEventListener` e manipulação do DOM.
 | [Menu de opções](menu-de-opcoes/index.html) | Estrutura switch/case. |
 | [Triângulo](triangulo/index.html) | Verifica os lados e o tipo de triângulo. |
 | [Radar de velocidade](velocidade/index.html) | Sem multa, multa leve (até 20% acima) ou grave. |
-
-## Correções aplicadas
-
-- **Dobro de um número:** Entrada passou a aceitar apenas números.
-- **Cinema JS:** Texto do resultado.
-- **Farmácia:** Preço aceita apenas números; Valor formatado.
-- **Restaurante por quilo:** Comentário que aparecia na tela removido.
-- **Supermercado:** Preço aceita apenas números.
-- **Revenda de veículos:** Parcela exibida com 2 casas decimais.
-- **Caixa eletrônico:** A página HTML estava vazia e foi criada; Quantidade de notas calculada errada; Rótulos mostravam sempre R$ 100; `preventDefault` não era chamado.
-- **Fuso horário:** A página não carregava o JavaScript; Cálculo errado quando passava da meia-noite.
-- **Situação do aluno:** Erro de digitação que travava o programa (`queryselector`); Condições de recuperação e reprovação reescritas.
-- **Par ou ímpar:** Variáveis declaradas duas vezes (o programa não rodava).
-- **Parquímetro:** A página não encontrava o JavaScript; Valor abaixo de R$ 1,00 mostrava resultado errado; Formatação do troco.
-- **Peso ideal:** Opções de sexo sem rótulo; Caminhos de arquivos corrigidos.
-- **Raiz quadrada:** Botão com atributo inválido, agora com o texto Calcular.
-- **Menu de opções:** Apertar Enter recarregava a página.
-- **Triângulo:** A página não encontrava o JavaScript; Resultado antigo continuava na tela.
-- **Radar de velocidade:** A página não encontrava o JavaScript; Multa leve e multa grave estavam invertidas.

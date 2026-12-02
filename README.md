@@ -18,7 +18,7 @@ Exercícios e projetos que fiz no Senac São Paulo, organizados por assunto.
 
 ## Outras atividades
 
-- [BugsLife](https://github.com/marcelo-cferreira/BugsLife): correção de bugs em 16 miniaplicações JavaScript. A base é de [Haroldo Curti](https://github.com/haroldocurti/BugsLife), por isso fica no repositório próprio, com os créditos.
+- [BugsLife](https://github.com/marcelo-cferreira/BugsLife): 16 miniaplicações JavaScript. A base é de [Haroldo Curti](https://github.com/haroldocurti/BugsLife), por isso fica no repositório próprio, com os créditos.
 
 ## Como ver
 
@@ -26,7 +26,5 @@ Exercícios e projetos que fiz no Senac São Paulo, organizados por assunto.
 - Programas de terminal: instale o [Node.js](https://nodejs.org) e siga o README da pasta.
 
 ## Sobre este repositório
-
-Os exercícios foram revisados com ajuda de IA: erros foram corrigidos, alguns itens incompletos foram terminados e arquivos repetidos foram unificados. Cada pasta lista o que mudou.
 
 Banco de dados também faz parte do curso; o material dessas aulas é do professor e por isso não está copiado aqui.

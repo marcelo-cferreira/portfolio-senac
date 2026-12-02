@@ -12,12 +12,3 @@ Exercícios com `prompt` e `alert`.
 | [F - Conta da pizzaria](exercicio-f.html) | Divide a conta entre os clientes. |
 | [G - Formas de pagamento](exercicio-g.html) | À vista com 10% de desconto ou em 3x. |
 | [H - Média do aluno](exercicio-h.html) | Média de duas notas. |
-
-## Correções aplicadas
-
-- **B - Soma:** Código de caracteres digitado errado.
-- **D - Duração da viagem:** Texto solto que aparecia na tela.
-- **E - Vizinhos de um número:** Código duplicado e inválido aparecendo na tela.
-- **F - Conta da pizzaria:** Valor formatado em reais.
-- **G - Formas de pagamento:** Valores formatados em reais.
-- **H - Média do aluno:** Linha solta que aparecia na tela.
