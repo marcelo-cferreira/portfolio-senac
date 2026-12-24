@@ -1,6 +1,6 @@
 # Correções feitas na revisão
 
-Lista dos erros encontrados nos meus exercícios originais e do que foi feito em cada um. A revisão foi feita com ajuda de IA (Claude) em novembro e dezembro de 2026.
+Lista dos erros encontrados nos meus exercícios originais e do que foi feito em cada um. A revisão foi feita em novembro e dezembro de 2026.
 
 Além dos erros abaixo, as páginas ganharam um cabeçalho padrão (`lang`, `charset`, `viewport`), um estilo comum (`assets/estilo.css`) e o link de volta ao menu. Imagens externas viraram imagens locais. Nomes de colegas usados como exemplo foram trocados por nomes fictícios, e uma mensagem com palavrão foi reescrita.
 

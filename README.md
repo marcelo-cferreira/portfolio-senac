@@ -35,7 +35,7 @@ Exercícios e projetos que fiz no Senac São Paulo desde abril de 2026, organiza
 
 ## Revisão e testes
 
-Em novembro e dezembro de 2026 revisei este material com ajuda de IA (Claude).
+Em novembro e dezembro de 2026 revisei este material.
 Os erros encontrados foram corrigidos, e a lista está em [CORRECOES.md](CORRECOES.md).
 
 Testes feitos em 24/12/2026:
