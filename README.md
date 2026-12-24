@@ -16,6 +16,7 @@ Exercícios e projetos que fiz no Senac São Paulo desde abril de 2026, organiza
 | [`03-orientacao-a-objetos`](03-orientacao-a-objetos/) | Orientação a objetos em JavaScript | 10 |
 | [`04-skill-de-ia`](04-skill-de-ia/) | Skill de IA (UC2) | 1 |
 | [`05-csharp`](05-csharp/) | C# (.NET) | 5 |
+| [`06-banco-de-dados`](06-banco-de-dados/) | Banco de dados (MySQL): funções e consultas | 4 funções e 4 consultas |
 
 ## Destaques
 
@@ -30,6 +31,7 @@ Exercícios e projetos que fiz no Senac São Paulo desde abril de 2026, organiza
 - **Programas de terminal:** instale o [Node.js](https://nodejs.org) e siga o [README da pasta](02-javascript/06-node/).
 - **Orientação a objetos:** `node 03-orientacao-a-objetos/carrinho.js` (ou outro arquivo da pasta).
 - **C#:** abra o arquivo `.slnx` de cada projeto no Visual Studio. Veja o [README do módulo](05-csharp/).
+- **Banco de dados:** crie a base `loja_teste` e rode o script, como explica o [README do módulo](06-banco-de-dados/).
 
 ## Revisão e testes
 
@@ -42,10 +44,7 @@ Testes feitos em 24/12/2026:
 - As 62 páginas abertas sem erro de JavaScript e sem link ou imagem quebrada.
 - Os 8 programas Node.js e os 10 arquivos de orientação a objetos executados.
 - Os 5 projetos C# compilados, e o cadastro de contatos testado com um roteiro completo.
-
-## Ainda não está aqui
-
-- **Banco de dados (MySQL):** funções, procedures e usuários das aulas da UC4. Entra depois de revisado e testado.
+- O script de banco de dados executado no MySQL 8.4.9, com os resultados conferidos com o gabarito das aulas.
 
 ## Outras atividades
 

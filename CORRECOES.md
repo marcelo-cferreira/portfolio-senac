@@ -56,3 +56,9 @@ As correções do cadastro de contatos estão no [README do projeto](05-csharp/0
 |---|---|---|
 | Variáveis | `TelaVariaveis.cs` não estava no projeto e o programa não compilava; mostrava "True SIM : NÃO" e a data com hora | Arquivo incluído no `.csproj`, SIM/NÃO e data em `dd/MM/yyyy` |
 | Mês por número | Erro de digitação (`ToInt16](`), variável não declarada e o mês nunca era mostrado | Leitura com validação de 1 a 12 e exibição do mês |
+
+## Banco de dados (MySQL)
+
+| Arquivo | Erro no original | Correção |
+|---|---|---|
+| `fn_preco_com_imposto` | Comentário com `//`, que o MySQL não aceita: a função não era criada | Comentário com `--` |
