@@ -53,13 +53,16 @@ namespace Projeto
         {
 
 
+            Console.Clear();
             Console.WriteLine("Menu de Opções");
-            for (int i = 0; i < ps_Itens.Length; i++)
+
+            // mostra o número de cada opção; "Sair" é o último item e usa o 0
+            for (int i = 0; i < ps_Itens.Length - 1; i++)
             {
-                Console.WriteLine(ps_Itens[i]);
+                Console.WriteLine("{0} - {1}", i + 1, ps_Itens[i]);
             }
+            Console.WriteLine("0 - {0}", ps_Itens[ps_Itens.Length - 1]);
             Console.WriteLine();
-            Console.Write("Digite a opção desejada: ");
         }
 
         static void Main(string[] args)
@@ -92,7 +95,7 @@ namespace Projeto
                                 obj_SW.WriteLine(obj_Contato.s_Nm + "," +
                                                  obj_Contato.s_Cel + "," +
                                                  obj_Contato.s_Mail + "," +
-                                                 obj_Contato.dt_Nasc.ToString("dd/MM/yyyy"));
+                                                 obj_Contato.dt_Nasc.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture));
                             }
 
                             obj_SW.Close();
@@ -126,107 +129,147 @@ namespace Projeto
 
                     case 2:
                         {
-
+                            // ALTERAR: busca pelo nome, pergunta campo a campo e grava a alteração na lista
                             do
                             {
                                 Console.Clear();
                                 string s_Nome = string.Empty;
                                 bool b_Encontra = false;
 
-
-                                s_Nome = obj_FuncGeral.PegaString("Digite o nome do contato que deseja buscar: ");
+                                s_Nome = obj_FuncGeral.PegaString("Digite o nome do contato que deseja alterar: ");
 
                                 for (int i = 0; i < Lista_Contatos.Count; i++)
                                 {
                                     if (Lista_Contatos[i].s_Nm.ToUpper() == s_Nome.ToUpper())
                                     {
-                                        Console.Clear();
-                                        Tela_Contato();
-                                        Console.SetCursorPosition(9, 3);
-                                        Console.Write(Lista_Contatos[i].s_Nm);
-                                        Console.SetCursorPosition(12, 5);
-                                        Console.Write(Lista_Contatos[i].s_Cel);
-                                        Console.SetCursorPosition(11, 7);
-                                        Console.Write(Lista_Contatos[i].s_Mail);
-                                        Console.SetCursorPosition(18, 9);
-                                        Console.Write(Lista_Contatos[i].dt_Nasc.ToString("dd/MM/yyyy"));
-                                        Console.SetCursorPosition(0, 11);
+                                        MostraContato(Lista_Contatos[i]);
                                         b_Encontra = true;
 
+                                        // obj_Contato é uma cópia (struct), por isso no final ela volta para a lista
                                         obj_Contato = Lista_Contatos[i];
-
 
                                         if (obj_FuncGeral.PegaString("Deseja alterar o nome (S/N)").ToUpper() == "S")
                                         {
                                             Console.SetCursorPosition(9, 3);
-                                            Console.Write(new string(' ', 34));
+                                            Console.Write(new string(' ', 25));
                                             Console.SetCursorPosition(9, 3);
                                             obj_Contato.s_Nm = obj_FuncGeral.PegaString("");
-
                                         }
-                                        Console.SetCursorPosition(0, 11);
-                                        Console.Write(new string(' ', 50));
-                                        Console.SetCursorPosition(0, 11);
-                                        if (obj_FuncGeral.PegaString("Deseja alterar o Celular  (S/N)").ToUpper() == "S")
+                                        LimpaLinha(11);
+                                        if (obj_FuncGeral.PegaString("Deseja alterar o Celular (S/N)").ToUpper() == "S")
                                         {
                                             Console.SetCursorPosition(12, 5);
-                                            Console.Write(new string(' ', 30));
+                                            Console.Write(new string(' ', 22));
                                             Console.SetCursorPosition(12, 5);
                                             obj_Contato.s_Cel = obj_FuncGeral.PegaString("");
-
                                         }
-                                        Console.SetCursorPosition(0, 11);
-                                        Console.Write(new string(' ', 50));
-                                        Console.SetCursorPosition(0, 11);
+                                        LimpaLinha(11);
                                         if (obj_FuncGeral.PegaString("Deseja alterar o Email (S/N)").ToUpper() == "S")
                                         {
                                             Console.SetCursorPosition(11, 7);
-                                            Console.Write(new string(' ', 31));
+                                            Console.Write(new string(' ', 23));
                                             Console.SetCursorPosition(11, 7);
                                             obj_Contato.s_Mail = obj_FuncGeral.PegaString("");
-
                                         }
-                                        Console.SetCursorPosition(0, 11);
-                                        Console.Write(new string(' ', 50));
-                                        Console.SetCursorPosition(0, 11);
-                                        if (obj_FuncGeral.PegaString("Deseja alterar o Email (S/N)").ToUpper() == "S")
+                                        LimpaLinha(11);
+                                        if (obj_FuncGeral.PegaString("Deseja alterar a Data de Nascimento (S/N)").ToUpper() == "S")
                                         {
-
-                                            Console.SetCursorPosition(1, 12);
-                                            Console.Write(new string(' ', 25));
-                                            Console.SetCursorPosition(1, 12);
+                                            Console.SetCursorPosition(18, 9);
+                                            Console.Write(new string(' ', 16));
+                                            Console.SetCursorPosition(18, 9);
                                             obj_Contato.dt_Nasc = obj_FuncGeral.PegaDateTime("");
-
                                         }
 
-                                        Console.SetCursorPosition(0, 11);
-                                        Console.Write(new string(' ', 50));
-                                        Console.SetCursorPosition(0, 11);
-                                        break;
+                                        Lista_Contatos[i] = obj_Contato;   // grava a alteração na lista
 
+                                        LimpaLinha(11);
+                                        Console.WriteLine("Contato alterado!");
+                                        break;
                                     }
                                 }
 
-                                if (b_Encontra)
+                                if (!b_Encontra)
                                 {
-                                            Console.WriteLine();
+                                    Console.WriteLine("Contato não encontrado!");
                                 }
-                                        
 
-                            } while (obj_FuncGeral.PegaString("Deseja Alterar outro contato(S/N)?").ToUpper() == "S");
-
+                            } while (obj_FuncGeral.PegaString("Deseja alterar outro contato(S/N)?").ToUpper() == "S");
 
                             break;
                         }
 
                     case 3:
                         {
+                            // EXCLUIR: busca pelo nome, mostra o contato e remove da lista depois da confirmação
                             do
                             {
                                 Console.Clear();
                                 string s_Nome = string.Empty;
                                 bool b_Encontra = false;
 
+                                s_Nome = obj_FuncGeral.PegaString("Digite o nome do contato que deseja excluir: ");
+
+                                for (int i = 0; i < Lista_Contatos.Count; i++)
+                                {
+                                    if (Lista_Contatos[i].s_Nm.ToUpper() == s_Nome.ToUpper())
+                                    {
+                                        MostraContato(Lista_Contatos[i]);
+                                        b_Encontra = true;
+
+                                        if (obj_FuncGeral.PegaString("Confirma a exclusão deste contato (S/N)?").ToUpper() == "S")
+                                        {
+                                            Lista_Contatos.RemoveAt(i);
+                                            LimpaLinha(11);
+                                            Console.WriteLine("Contato excluído!");
+                                        }
+                                        else
+                                        {
+                                            LimpaLinha(11);
+                                            Console.WriteLine("Exclusão cancelada.");
+                                        }
+                                        break;
+                                    }
+                                }
+
+                                if (!b_Encontra)
+                                {
+                                    Console.WriteLine("Contato não encontrado!");
+                                }
+
+                            } while (obj_FuncGeral.PegaString("Deseja excluir outro contato(S/N)?").ToUpper() == "S");
+
+                            break;
+                        }
+
+                    case 4:
+                        {
+                            // BUSCAR TODOS: mostra um contato por vez
+                            Console.Clear();
+
+                            if (Lista_Contatos.Count == 0)
+                            {
+                                Console.WriteLine("Nenhum contato cadastrado.");
+                                Console.ReadLine();
+                                break;
+                            }
+
+                            for (int i = 0; i < Lista_Contatos.Count; i++)
+                            {
+                                MostraContato(Lista_Contatos[i]);
+                                Console.Write("Contato {0} de {1}. Aperte Enter para continuar.", i + 1, Lista_Contatos.Count);
+                                Console.ReadLine();
+                            }
+                            break;
+                        }
+
+                    case 5:
+                        {
+                            // BUSCAR UM: só mostra o contato, sem mudar a lista
+                            do
+                            {
+                                Console.Clear();
+                                string s_Nome = string.Empty;
+                                bool b_Encontra = false;
 
                                 s_Nome = obj_FuncGeral.PegaString("Digite o nome do contato que deseja buscar: ");
 
@@ -234,17 +277,7 @@ namespace Projeto
                                 {
                                     if (Lista_Contatos[i].s_Nm.ToUpper() == s_Nome.ToUpper())
                                     {
-                                        Console.Clear();
-                                        Tela_Contato();
-                                        Console.SetCursorPosition(9, 3);
-                                        Console.Write(Lista_Contatos[i].s_Nm);
-                                        Console.SetCursorPosition(12, 5);
-                                        Console.Write(Lista_Contatos[i].s_Cel);
-                                        Console.SetCursorPosition(11, 7);
-                                        Console.Write(Lista_Contatos[i].s_Mail);
-                                        Console.SetCursorPosition(18, 9);
-                                        Console.Write(Lista_Contatos[i].dt_Nasc.ToString("dd/MM/yyyy"));
-                                        Console.SetCursorPosition(0, 11);
+                                        MostraContato(Lista_Contatos[i]);
                                         b_Encontra = true;
                                         break;
                                     }
@@ -252,95 +285,39 @@ namespace Projeto
                                 if (!b_Encontra)
                                 {
                                     Console.WriteLine("Contato não encontrado!");
-
                                 }
-
-
-                                break;
-                            } while (obj_FuncGeral.PegaString("Deseja Alterar outro contato(S/N)?").ToUpper() == "S");
-
-                            Console.ReadLine();
+                            } while (obj_FuncGeral.PegaString("Deseja buscar outro contato(S/N)?").ToUpper() == "S");
 
                             break;
-
                         }
 
-                    case 4:
-                                {
+                }
+            } while (true);
+        }
 
-                                    Console.Clear();
+        // Mostra os dados de um contato dentro da moldura da Tela_Contato
+        static void MostraContato(Contato p_Contato)
+        {
+            Tela_Contato();
+            Console.SetCursorPosition(9, 3);
+            Console.Write(p_Contato.s_Nm);
+            Console.SetCursorPosition(12, 5);
+            Console.Write(p_Contato.s_Cel);
+            Console.SetCursorPosition(11, 7);
+            Console.Write(p_Contato.s_Mail);
+            Console.SetCursorPosition(18, 9);
+            Console.Write(p_Contato.dt_Nasc.ToString("dd/MM/yyyy"));
+            Console.SetCursorPosition(0, 11);
+        }
 
+        // Apaga o texto de uma linha da tela e deixa o cursor no começo dela
+        static void LimpaLinha(int pi_Linha)
+        {
+            Console.SetCursorPosition(0, pi_Linha);
+            Console.Write(new string(' ', 60));
+            Console.SetCursorPosition(0, pi_Linha);
+        }
 
-                                    int i_Cont = 0;
-
-
-                                    for (int i = 0; i < Lista_Contatos.Count; i++)
-                                    {
-                                        if (Lista_Contatos[i].s_Nm != string.Empty)
-                                        {
-                                            Tela_Contato();
-                                            Console.SetCursorPosition(9, 3 + i_Cont);
-                                            Console.Write(Lista_Contatos[i].s_Nm);
-                                            Console.SetCursorPosition(12, 5 + i_Cont);
-                                            Console.Write(Lista_Contatos[i].s_Cel);
-                                            Console.SetCursorPosition(11, 7 + i_Cont);
-                                            Console.Write(Lista_Contatos[i].s_Mail);
-                                            Console.SetCursorPosition(18, 9 + i_Cont);
-                                            Console.Write(Lista_Contatos[i].dt_Nasc.ToString("dd/MM/yyyy"));
-                                            Console.SetCursorPosition(0, 11 + i_Cont);
-                                            i_Cont += 11;
-                                        }
-                                        Console.ReadLine();
-                                    }
-                                    break;
-                                }
-
-                            case 5:
-                                {
-                                    do
-                                    {
-                                        Console.Clear();
-                                        string s_Nome = string.Empty;
-                                        bool b_Encontra = false;
-
-
-                                        s_Nome = obj_FuncGeral.PegaString("Digite o nome do contato que deseja buscar: ");
-
-                                        for (int i = 0; i < Lista_Contatos.Count; i++)
-                                        {
-                                            if (Lista_Contatos[i].s_Nm.ToUpper() == s_Nome.ToUpper())
-                                            {
-                                                Console.Clear();
-                                                Tela_Contato();
-                                                Console.SetCursorPosition(9, 3);
-                                                Console.Write(Lista_Contatos[i].s_Nm);
-                                                Console.SetCursorPosition(12, 5);
-                                                Console.Write(Lista_Contatos[i].s_Cel);
-                                                Console.SetCursorPosition(11, 7);
-                                                Console.Write(Lista_Contatos[i].s_Mail);
-                                                Console.SetCursorPosition(18, 9);
-                                                Console.Write(Lista_Contatos[i].dt_Nasc.ToString("dd/MM/yyyy"));
-                                                Console.SetCursorPosition(0, 11);
-                                                b_Encontra = true;
-
-                                        Lista_Contatos[i] = obj_Contato;
-
-                                        break;
-                                            }
-                                        }
-                                        if (!b_Encontra)
-                                        {
-                                            Console.WriteLine("Contato não encontrado!");
-
-                                        }
-                                    } while (obj_FuncGeral.PegaString("Deseja Buscar outro contato(S/N)?").ToUpper() == "S");
-
-
-                                    break;
-                                }
-
-                            }
-                        } while (true) ;
 
                
 
@@ -350,7 +327,6 @@ namespace Projeto
             {
                 string s_Line = string.Empty;
 
-                int i_Cont = 0;
 
 
                 StreamReader obj_SR = new StreamReader(ps_Path);
@@ -366,7 +342,8 @@ namespace Projeto
                     obj_Contato.s_Nm = s_Dados[0];
                     obj_Contato.s_Cel = s_Dados[1];
                     obj_Contato.s_Mail = s_Dados[2];
-                    obj_Contato.dt_Nasc = DateTime.Parse(s_Dados[3]);
+                    // lê a data no mesmo formato em que ela foi gravada (dd/MM/yyyy)
+                    obj_Contato.dt_Nasc = DateTime.ParseExact(s_Dados[3], "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
 
                     Lista_Contatos.Add(obj_Contato);
                 }
@@ -378,7 +355,8 @@ namespace Projeto
             }
             else
             {
-                Console.WriteLine("O arquivo de importação não existe, \nverifique o caminho do arquivo");
+                // na primeira execução ainda não existe o arquivo: a lista começa vazia
+                Console.WriteLine("Nenhum contato salvo ainda. A lista começa vazia.");
                 Console.ReadLine();
             }
         }

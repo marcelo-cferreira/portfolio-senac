@@ -44,10 +44,18 @@ namespace Projeto
                                 "NOVEMBRO",
                                 "DEZEMBRO"};
 
-            Console.WriteLine("Digite o numero ");
-            i_NrMes = Convert.ToInt16](Console.ReadLine());
+            int i_NrMes = 0;
 
-            Console.Write("Omês correspondente é: ");
+            // repete a leitura até o usuário digitar um número de 1 a 12
+            do
+            {
+                Console.Write("Digite o numero do mês (1 a 12): ");
+                int.TryParse(Console.ReadLine(), out i_NrMes);
+            } while (i_NrMes < 1 || i_NrMes > 12);
+
+            // o vetor começa na posição 0, por isso o mês 1 fica em s_NmMes[0]
+            Console.WriteLine("O mês correspondente é: {0}", s_NmMes[i_NrMes - 1]);
+            Console.ReadLine();
         }
     }
 }

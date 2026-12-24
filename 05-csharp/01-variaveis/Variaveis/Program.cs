@@ -12,13 +12,13 @@ namespace Didatica
             Console.WriteLine("                    Nome: {0}",obj_Variaveis.s_NmAluno);
             Console.WriteLine("                   Idade: {0}" , obj_Variaveis.i_Idade+" anos");
             Console.WriteLine("                  Altura: {0} m" , obj_Variaveis.d_Alt);
-            Console.WriteLine("               Matricula: {0}" , obj_Variaveis.b_Matriculado+" SIM : NÃO ");
+            Console.WriteLine("               Matricula: {0}" , obj_Variaveis.b_Matriculado ? "SIM" : "NÃO");
             Console.WriteLine("                   Turma: {0}" , obj_Variaveis.c_Turma);
             Console.WriteLine("                  Faltas: {0}" , obj_Variaveis.i_QtdFaltas);
             Console.WriteLine("                     CPF: {0}" , obj_Variaveis.s_CPF);
             Console.WriteLine("              Nota Final: {0}" , obj_Variaveis.d_NtFinal);
             Console.WriteLine("                 Salario: {0:C}" , obj_Variaveis.d_Sal);
-            Console.WriteLine("      Data de Nascimento: {0}" , obj_Variaveis.dt_Nasc+" dd/MM/yyyy");
+            Console.WriteLine("      Data de Nascimento: {0}" , obj_Variaveis.dt_Nasc.ToString("dd/MM/yyyy"));
             Console.WriteLine("         Hora de Entrada: {0}" , obj_Variaveis.h_Entrada);
             Console.WriteLine("    Quantidade de Alunos: {0}" , obj_Variaveis.i_QuantAlun);
             Console.WriteLine("       Código do Produto: {0}" , obj_Variaveis.s_CodProd);
@@ -26,7 +26,7 @@ namespace Didatica
             Console.WriteLine("         Peso do Produto: {0}" , obj_Variaveis.d_PesoProd+"Kg");
             Console.WriteLine("                Telefone: {0}" , obj_Variaveis.s_Tel);
             Console.WriteLine("                  Gênero: {0}" , obj_Variaveis.c_Gen);
-            Console.WriteLine("      Discrição Aplicada: {0}" , obj_Variaveis.d_DescAplic);
+            Console.WriteLine("       Desconto Aplicado: {0}%" , obj_Variaveis.d_DescAplic);
             Console.WriteLine("                  Número: {0}" , obj_Variaveis.s_Num);
             Console.WriteLine("                   Email: {0}" , obj_Variaveis.s_Mail);
             Console.WriteLine("  Temperatura Registrada: {0}" , obj_Variaveis.d_TempReg);
